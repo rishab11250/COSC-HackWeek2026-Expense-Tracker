@@ -36,7 +36,10 @@ function init() {
 
 // Format currency
 const formatMoney = (amount) => {
-    return '$' + parseFloat(amount).toFixed(2);
+    return new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR'
+    }).format(amount);
 };
 
 // Main render function
